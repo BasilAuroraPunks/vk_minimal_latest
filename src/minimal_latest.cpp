@@ -360,6 +360,7 @@ static std::tuple<VkPipelineStageFlags2, VkAccessFlags2> makePipelineStageAccess
     case VK_IMAGE_LAYOUT_UNDEFINED:
       return std::make_tuple(VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT, VK_ACCESS_2_NONE);
     case VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL:
+    case VK_IMAGE_LAYOUT_ATTACHMENT_OPTIMAL:
       return std::make_tuple(VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT,
                              VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT);
     case VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL:
@@ -2000,6 +2001,7 @@ private:
       };
       vkCreateImageView(m_createInfo.device, &viewInfo, nullptr, &m_res.depthView);
       dutil.setObjectName(m_res.depthView, "G-Depth");
+      cmdTransitionImageLayout(cmd,m_res.gBufferDepth.image,VK_IMAGE_LAYOUT_UNDEFINED,VK_IMAGE_LAYOUT_ATTACHMENT_OPTIMAL,VK_IMAGE_ASPECT_DEPTH_BIT);
     }
 
     {  // Change color image layout
